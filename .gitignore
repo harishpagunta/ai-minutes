@@ -4,3 +4,5 @@ data/*.db*
 .env*
 next-env.d.ts
 *.tsbuildinfo
+data/pg/
+!.env.example

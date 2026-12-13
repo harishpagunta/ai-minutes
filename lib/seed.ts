@@ -2,7 +2,7 @@
 type L = { title: string; body: string; q: string; opts: string[]; a: number; why: string };
 type C = { title: string; description: string; goals: string[]; lessons: L[] };
 
-export const GOALS = ["Prompting", "AI agents", "Everyday tasks", "Fact-checking"] as const;
+export const GOALS = ["Prompting", "AI agents", "Everyday tasks", "Fact-checking", "AI product decisions"] as const;
 
 const COURSES: C[] = [
   {
@@ -86,6 +86,55 @@ const COURSES: C[] = [
         q: "You want help summarising a customer complaint email. What is the safest move?",
         opts: ["Paste it with the full name and phone number.", "Remove names and identifying details first, or use an approved tool.", "Paste it into any free tool.", "Post it publicly for suggestions."],
         a: 1, why: "Anonymising or using an approved tool protects customer data.",
+      },
+    ],
+  },
+  {
+    title: "Building AI products: six decisions",
+    description: "The calls behind a good AI feature, from a product manager's 30-day lab. One running example: Staylane, a fictional stays marketplace.",
+    goals: ["AI product decisions", "AI agents"],
+    lessons: [
+      {
+        title: "When not to use GenAI",
+        body: "Some questions already have one exact answer sitting in a document, like the refund rule for a cancellation three days before check-in. A chatbot that rewrites that rule in its own words can change a number or a condition while sounding sure of itself.\n\nThis has happened in public. In February 2024 a Canadian tribunal held Air Canada responsible for its website chatbot's wrong answer about bereavement fares. When the answer must be exact, return the source text itself.",
+        q: "Support reps need the exact wording of a refund policy. What is the best fit?",
+        opts: ["A chatbot that explains the policy in its own words.", "Search that returns the exact passage from the current policy document.", "An agent that decides which policy applies.", "A model trained on old support chats."],
+        a: 1, why: "The answer already exists word for word. Adding generation on top of a correct lookup only adds a chance to restate it wrongly.",
+      },
+      {
+        title: "Prompt problem or context problem?",
+        body: "When an AI assistant gives a bad answer, the first instinct is to blame the model. Usually it is one of two cheaper problems: the instruction was unclear (a prompt problem), or the assistant was not given the right information (a context problem).\n\nCheck in that order: was the instruction clear, was the right information in front of the model, and only then ask whether the model itself can do the task.",
+        q: "Two near-identical tickets get very different replies. One ticket's request was missing the booking's cancellation policy. What is this?",
+        opts: ["A model problem: switch to a bigger model.", "A context problem: fix what information is passed in.", "A tone problem: rewrite the style guide.", "Random noise: ignore it."],
+        a: 1, why: "The model can only use what it is shown. Fixing the information fed in is faster and cheaper than changing the model.",
+      },
+      {
+        title: "\"The AI got it wrong\" is several bugs",
+        body: "An assistant that answers from your documents can fail in different places. The right document was never found. It was found but ranked too low. An old version was used. A document the person should not see was used. The right document was used, but the answer misstated it. Or too many loosely related documents drowned out the right one.\n\nEach has a different fix, so name the failure before anyone starts fixing.",
+        q: "The right policy was found and ranked first, but the draft states the wrong refund amount. Where is the failure?",
+        opts: ["The search never found the document.", "An outdated version was used.", "The answer step misread a correct source.", "A permission filter let in the wrong document."],
+        a: 2, why: "Retrieval did its job. The error happened when the model wrote the answer, so the fix is in the prompt or generation step.",
+      },
+      {
+        title: "Workflow or agent?",
+        body: "\"Agent\" is the exciting word, not the right default. Ask one question: are the steps known in advance? If yes and no step needs judgment, use normal software. If the steps are fixed but some need judgment, like reading a messy ticket, use a workflow with AI inside those steps.\n\nSave agents for tasks where the system has to choose its own path as it goes.",
+        q: "Every refund ticket follows the same steps: read the ticket, check the rule, draft a note, apply the credit. Only reading the ticket needs judgment. What should you build?",
+        opts: ["An agent that plans its own steps.", "A fixed workflow with AI doing the reading step.", "Nothing: refunds cannot be automated.", "A chatbot for guests to ask questions."],
+        a: 1, why: "The path never changes, so fixing it keeps the system predictable and easy to audit. AI is only needed where the input is messy.",
+      },
+      {
+        title: "Four kinds of human in the loop",
+        body: "\"Keep a human in the loop\" covers four different designs. Approve: a person must say yes before the action runs. Edit: a person can change the details first. Escalate: the AI stops and a person takes over the whole case. Audit: the action runs, and people review a sample afterwards.\n\nPick per action by asking three things: what it costs if wrong, whether it can be undone, and how often it happens.",
+        q: "A small, reversible credit happens hundreds of times a day and has a strong safety record. Which pattern fits?",
+        opts: ["Approve every one before it runs.", "Escalate every case to a person.", "Audit: let it run and review a sample afterwards.", "Turn the feature off."],
+        a: 2, why: "Approving each one would erase the value of automating a low-risk, frequent action. Sampled review keeps oversight without a bottleneck.",
+      },
+      {
+        title: "Good evals start from real failures",
+        body: "Generic scores like \"helpfulness 4 out of 5\" measure what is easy, not what breaks. Better: read about a hundred real outputs, note what is wrong with each, and group the notes. Each recurring failure becomes one yes-or-no check.\n\nRun those checks on a fixed test set before every change ships, not a week after.",
+        q: "What should decide which checks your AI feature is measured on?",
+        opts: ["A standard list of metrics chosen up front.", "The failures you find by reading real outputs.", "Whatever the model scores itself on.", "How long the answers are."],
+        a: 1, why: "Checks built from real failures point straight at what to fix, and yes-or-no checks are easier for reviewers to agree on.",
       },
     ],
   },
